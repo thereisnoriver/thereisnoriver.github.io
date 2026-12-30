@@ -25,7 +25,7 @@ html[data-theme="dark"] {
   --global-text-color-light: #a3abb1;
 }
 
-/* Front page: the Sun by day, turning stars by night. See assets/js/sky.js. */
+/* Front page: clear sky by day, turning stars by night. See assets/js/sky.js. */
 body { overflow-x: clip; }
 .sky-hero {
   position: relative;

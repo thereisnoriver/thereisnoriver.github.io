@@ -1,9 +1,9 @@
 // Front page sky: one place, by day (light theme) or by night (dark theme).
 //
-// By day there is only the Sun. By night the stars turn around Polaris, gently
-// enough to read beside. Switching the theme
-// fades one sky into the other. The horizon and the houses never move, and the
-// horizon divides the page: sky and vision above, everything else below.
+// By day the sky is clear and still. By night the stars turn around Polaris,
+// gently enough to read beside. Switching the theme fades one sky into the
+// other. The horizon and the houses never move, and the horizon divides the
+// page: sky and vision above, everything else below.
 (function () {
   var canvas = document.getElementById("sky");
   if (!canvas || !canvas.getContext) return;
@@ -139,7 +139,6 @@
     ctx.fillRect(0, 0, w, h);
 
     if (light < 1) drawStars(1 - light);
-    if (light > 0) drawSun(light);
     veil(light);
     land(c, light);
     paintBar();
@@ -158,19 +157,6 @@
       ctx.fillStyle = "rgb(" + s.color + ")";
       dot(x, y, s.size);
     });
-    ctx.globalAlpha = 1;
-  }
-
-  function drawSun(strength) {
-    var disc = narrow ? 17 : 24;
-    ctx.globalAlpha = strength;
-    glow(px, py, Math.max(h, 420) * 0.95, [
-      [0, "rgba(255,246,220,0.9)"],
-      [0.25, "rgba(255,248,228,0.42)"],
-      [1, "rgba(255,250,238,0)"],
-    ]);
-    glow(px, py, disc * 5, [[0, "rgba(255,250,228,0.9)"], [0.3, "rgba(255,246,212,0.4)"], [1, "rgba(255,248,225,0)"]]);
-    glow(px, py, disc * 1.3, [[0, "rgb(255,255,253)"], [0.7, "rgb(255,255,250)"], [1, "rgba(255,253,238,0)"]]);
     ctx.globalAlpha = 1;
   }
 
