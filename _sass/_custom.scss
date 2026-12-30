@@ -1,0 +1,130 @@
+/* Site-specific styles, loaded after the al-folio theme. */
+
+/* Accent color: change these two blocks to recolor the site. */
+html:not([data-theme="dark"]) {
+  --global-bg-color: #eef5fd;
+  --global-card-bg-color: #ffffff;
+  --global-divider-color: #cfdcec;
+  --global-text-color: #101a2e;
+  --global-footer-bg-color: #eef5fd;
+  --sky-role: #2b3a57;
+  --global-theme-color: #2a4f96;
+  --global-hover-color: #2a4f96;
+  --global-code-bg-color: rgba(42, 79, 150, 0.07);
+  --global-text-color-light: #5c646b;
+}
+html[data-theme="dark"] {
+  --sky-role: #c3cde6;
+  --global-bg-color: #0a0f1f;
+  --global-card-bg-color: #121930;
+  --global-code-bg-color: #161e38;
+  --global-divider-color: #263052;
+  --global-footer-bg-color: #0a0f1f;
+  --global-theme-color: #9dc1f5;
+  --global-hover-color: #9dc1f5;
+  --global-text-color-light: #a3abb1;
+}
+
+/* Front page: turning stars in dark mode, plain in light mode. See assets/js/sky.js. */
+body { overflow-x: clip; }
+.sky-hero {
+  position: relative;
+  width: 100vw;
+  margin: calc(-3rem - 57px) 0 0.5rem calc(50% - 50vw); /* reaches up behind the menu bar */
+  min-height: min(42rem, 90vh);
+  display: flex;
+  align-items: center;
+  background: var(--global-bg-color);
+  #sky { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sky-text {
+    position: relative;
+    z-index: 2;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: var(--max-content-width);
+    margin: 0 auto;
+    padding: calc(57px + 3rem) 15px 7.5rem;
+  }
+  .vision {
+    color: var(--global-text-color);
+    font-size: clamp(1.7rem, 4.2vw, 2.6rem);
+    font-weight: 400;
+    line-height: 1.28;
+    letter-spacing: -0.01em;
+    max-width: 15.5em;
+    margin: 0 0 1.75rem;
+    text-wrap: pretty;
+  }
+  .byline {
+    margin: 0;
+    strong {
+      display: block;
+      color: var(--global-text-color);
+      font-size: clamp(1.5rem, 3vw, 1.9rem);
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 0.2rem;
+    }
+    span { color: var(--sky-role); font-size: 1.1rem; font-weight: 400; }
+  }
+  @media (max-width: 700px) {
+    min-height: 43rem;
+    align-items: flex-end;
+    .sky-text { padding: 3rem 15px 8rem; }
+  }
+}
+
+.home {
+  article { max-width: 42rem; }
+  article h2 { margin-top: 2.5rem; }
+  .social { text-align: left; margin-top: 3rem; }
+  .social .contact-icons { font-size: 1.75rem; }
+  .social .contact-icons a { margin-right: 1rem; }
+  .social .contact-icons a i { padding-left: 0; }
+  .social .contact-note { font-size: 1rem; margin-top: 0.5rem; }
+}
+
+.selected-posts,
+.project-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+}
+.selected-posts li { margin-bottom: 1.25rem; }
+.selected-posts p { margin: 0.2rem 0 0; color: var(--global-text-color-light); }
+
+.project-list li {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 0.25rem 1.5rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--global-divider-color);
+}
+.project-list h2 { font-size: 1.35rem; margin: 0 0 0.4rem; }
+.project-list p { margin: 0 0 0.4rem; }
+.project-period,
+.project-stack { color: var(--global-text-color-light); font-size: 0.9rem; }
+
+@media (max-width: 600px) {
+  .project-list li { grid-template-columns: 1fr; }
+}
+
+.header-bar {
+  text-align: left;
+  padding: 1rem 0 1.5rem;
+  h1 { font-size: 2.5rem; color: var(--global-text-color); }
+  h2 { font-size: 1.1rem; margin: 0; }
+}
+.related-rule { margin: 3rem 0 0; }
+
+/* The menu bar continues the sky. Its color is set in sky.js. */
+body:has(.sky-hero) #navbar {
+  border-bottom-color: transparent;
+  opacity: 1;
+  .nav-item.active .nav-link { color: var(--global-text-color); font-weight: 500; }
+}
+/* When the theme is switched, colors fade together with the sky. */
+html.sky-turning body,
+html.sky-turning body *:not(#navbar):not(canvas) {
+  transition: color 2s ease, background-color 2s ease, border-color 2s ease !important;
+}

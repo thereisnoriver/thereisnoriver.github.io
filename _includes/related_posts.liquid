@@ -1,0 +1,10 @@
+{% assign related_posts = site.related_posts | limit: site.related_blog_posts.max_related %}
+{% if related_posts != empty %}
+  <hr class="related-rule">
+  <h2>Read next</h2>
+  <ul class="related-posts">
+    {% for post in related_posts %}
+      <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+    {% endfor %}
+  </ul>
+{% endif %}

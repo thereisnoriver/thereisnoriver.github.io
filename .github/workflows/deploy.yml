@@ -1,7 +1,9 @@
-name: Deploy to GitHub Pages
+name: Build and deploy
 
 on:
   push:
+    branches: [main]
+  pull_request:
     branches: [main]
   workflow_dispatch:
 
@@ -10,46 +12,30 @@ permissions:
   pages: write
   id-token: write
 
-# Allow one concurrent deployment, skip runs queued behind in-progress ones.
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   build:
-    name: Build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - uses: pnpm/action-setup@v4
-
-      - uses: actions/setup-node@v4
+      - uses: ruby/setup-ruby@v1
         with:
-          node-version: 22
-          cache: pnpm
-
-      - run: pnpm install --frozen-lockfile
-
-      # Detects the base path ("/<repo>" or "/") and enables Pages.
-      - name: Configure Pages
-        id: pages
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
-
-      # `pnpm build` runs `astro check && astro build`, then the
-      # `postbuild` script runs pagefind over dist/.
-      - run: pnpm build
+          ruby-version: "3.3"
+          bundler-cache: true
+      - name: Build
+        run: bundle exec jekyll build
         env:
-          BASE_PATH: ${{ steps.pages.outputs.base_path }}
-
+          JEKYLL_ENV: production
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: _site
 
+  # Pull requests are only built. The site is published when main changes.
   deploy:
-    name: Deploy
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     environment:
