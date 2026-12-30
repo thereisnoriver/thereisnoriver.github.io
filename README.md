@@ -1,15 +1,29 @@
-# Kangeun Noh — Personal Website (In Progress)
+# thereisnoriver.github.io
 
-This repository contains the source for a personal website that is being rebuilt. The current codebase is an interim Astro starter; its design and content will be replaced later.
+Personal site of Kangeun Noh, built with [al-folio](https://github.com/alshedivat/al-folio) (Jekyll).
 
-For current engineering projects, see [my GitHub profile](https://github.com/thereisnoriver), including [TrafficG](https://github.com/thereisnoriver/TrafficG).
+## Where to edit
 
-## Status
+| What | File |
+| --- | --- |
+| First line, introduction, research interests | `_pages/about.md` |
+| Posts | `_posts/YYYY-MM-DD-name.md` (published at `/posts/name/`) |
+| Projects | `_projects/*.md` |
+| CV | `_data/cv.yml` |
+| Email and social links | `_data/socials.yml` |
+| Colors and spacing | `_sass/_custom.scss` |
+| Sky on the front page (night, sunrise, day, sunset) | `assets/js/sky.js` |
+| Site title, description, tags on the blog page | `_config.yml` |
 
-- **Under reconstruction:** portfolio content and technical posts are not yet published here.
-- Demo articles from the starter theme are retained as unpublished drafts.
-- The original starter theme is [Astro Sienna](https://github.com/anjay-goel/astro-sienna). Theme attribution and license remain with the original authors.
+Add `selected: 4` to a post to list it under "selected writing" on the front page. The number sets the order.
 
-## Development
+## Run locally
 
-This repository uses Astro and pnpm. For local development, install dependencies with `pnpm install` and start the server with `pnpm dev`.
+Ruby 3.3 is required.
+
+    bundle install
+    bundle exec jekyll serve
+
+## Deploy
+
+Pull requests to `main` are built as a check. Pushing to `main` publishes the site with GitHub Actions.

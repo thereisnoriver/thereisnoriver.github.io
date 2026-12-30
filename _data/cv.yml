@@ -1,0 +1,65 @@
+cv:
+  name: Kangeun Noh
+  label: Software Engineer
+  email: riverisnt@gmail.com
+  sections:
+    Experience:
+      - company: Lotte Innovate (formerly Lotte Data Communication)
+        position: Software Engineer, Card Products & Partnerships
+        location: Seoul, South Korea
+        start_date: "2026.02"
+        end_date: "2026.06"
+        highlights:
+          - Traced request failures in a card product service to primary-key collisions, caused by millisecond-based timestamps under concurrent database writes, and proposed a fix.
+          - Developed card benefit processing for newly launched credit card products, covering rewards, loyalty points, and promotional benefits.
+      - company: Lotte Innovate
+        position: Software Engineer, Merchant Payment & Settlement
+        location: Seoul, South Korea
+        start_date: "2022.08"
+        end_date: "2026.01"
+        highlights:
+          - Strengthened data privacy by removing sensitive information from batch program logs and replacing national ID-based searches in internal tools.
+          - Resolved a long-standing accounting discrepancy by tracing it to faulty fee processing logic and implementing a fix.
+          - Built a Java batch job that automates accounting data reconciliation, cutting processing time from about one day to about one minute.
+      - company: Lotte Data Communication
+        position: Software Engineer, Smart Factory
+        location: Seoul, South Korea
+        start_date: "2022.03"
+        end_date: "2022.07"
+        highlights:
+          - Developed full-stack features for a Manufacturing Execution System, including production line, location, and substitute-material management (Java, Spring Boot, JPA, Vue.js).
+      - company: DataEdu
+        position: Backend Developer (Contract)
+        location: Busan, South Korea
+        start_date: "2021.04"
+        end_date: "2021.08"
+        highlights:
+          - Developed core backend features for DoLearn, a YouTube-integrated e-learning platform, including user and course management, Q&A, and community features (PHP, Laravel, MySQL).
+    Education:
+      - institution: Yeungnam University
+        location: Gyeongsan, South Korea
+        area: Computer Engineering
+        studyType: B.E.
+        start_date: "2016.03"
+        end_date: "2021.02"
+    Leadership:
+      - bullet: "**Study Group Leader, Kubernetes** (Apr 2024 – Dec 2024). Founded and led a four-member group with three infrastructure engineers from Lotte Card, covering cluster setup, deployment exercises, and knowledge-sharing sessions."
+    Awards:
+      - title: Bronze Prize, Software Algorithm Competition
+        date: "2020.12"
+        awarder: Yeungnam University
+      - title: Dean's Award, IoT Competition
+        date: "2020.01"
+        awarder: College of Mechanical and IT Engineering, Yeungnam University
+        summary: Raspberry Pi–based fire-detection smart mirror, ranked among the top 10 teams.
+      - title: First Prize, Software Startup Idea Competition
+        date: "2019.11"
+        awarder: Department of Computer Engineering, Yeungnam University
+        summary: Motion capture–based home fitness application.
+    Skills:
+      - name: Proficient
+        keywords: [Java, Spring Boot, SQL (Oracle PL/SQL)]
+      - name: Working knowledge
+        keywords: [JavaScript, TypeScript, Python, PHP, C/C++]
+      - name: Tools
+        keywords: [Linux, Git, Docker, Kubernetes (foundational)]
