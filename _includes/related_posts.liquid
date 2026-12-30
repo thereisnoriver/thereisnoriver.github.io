@@ -1,9 +1,9 @@
-{% assign related_posts = site.related_posts | limit: site.related_blog_posts.max_related %}
+{% assign related_posts = site.related_posts %}
 {% if related_posts != empty %}
   <hr class="related-rule">
   <h2>Read next</h2>
   <ul class="related-posts">
-    {% for post in related_posts %}
+    {% for post in related_posts limit: site.related_blog_posts.max_related %}
       <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
     {% endfor %}
   </ul>
