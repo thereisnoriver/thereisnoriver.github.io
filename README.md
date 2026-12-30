@@ -12,7 +12,7 @@ Personal site of Kangeun Noh, built with [al-folio](https://github.com/alshediva
 | CV | `_data/cv.yml` |
 | Email and social links | `_data/socials.yml` |
 | Colors and spacing | `_sass/_custom.scss` |
-| Sky on the front page (night, sunrise, day, sunset) | `assets/js/sky.js` |
+| Sky on the front page (Sun by day, slow stars by night) | `assets/js/sky.js` |
 | Site title, description, tags on the blog page | `_config.yml` |
 
 Add `selected: 4` to a post to list it under "selected writing" on the front page. The number sets the order.

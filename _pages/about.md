@@ -4,7 +4,7 @@ title: about
 permalink: /
 # The first line of the site.
 vision: I aspire to build resilient security systems that protect people and their everyday lives, no matter how technology evolves.
-role: Software engineer, payment and settlement systems
+role: Software engineer exploring software and systems security
 selected_posts: true
 social: true
 ---
@@ -15,7 +15,7 @@ Working on payment systems taught me that security can fail people in two ways: 
 
 I write about both sides here, from [public breach analyses](/blog/tag/incident-analysis/) to [what security changes do to production systems](/posts/when_security_changes_disrupt_workflows/).
 
-The sky above never stops changing. The ground beneath it holds. That is the kind of security I want to build.
+The sky above is always moving, even when it looks still. The ground beneath it holds. That is the kind of security I want to build.
 
 ## research interests
 

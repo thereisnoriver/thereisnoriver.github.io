@@ -25,7 +25,7 @@ html[data-theme="dark"] {
   --global-text-color-light: #a3abb1;
 }
 
-/* Front page: a day that runs from night to sunset. See assets/js/sky.js. */
+/* Front page: the Sun by day, turning stars by night. See assets/js/sky.js. */
 body { overflow-x: clip; }
 .sky-hero {
   position: relative;
@@ -57,14 +57,20 @@ body { overflow-x: clip; }
   }
   .byline {
     margin: 0;
-    &, span { color: var(--sky-role); }
-    strong { color: var(--global-text-color); margin-right: 0.75rem; }
+    strong {
+      display: block;
+      color: var(--global-text-color);
+      font-size: clamp(1.5rem, 3vw, 1.9rem);
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 0.2rem;
+    }
+    span { color: var(--sky-role); font-size: 1.1rem; font-weight: 400; }
   }
   @media (max-width: 700px) {
     min-height: 43rem;
     align-items: flex-end;
     .sky-text { padding: 3rem 15px 8rem; }
-    .byline strong { display: block; }
   }
 }
 
@@ -117,8 +123,8 @@ body:has(.sky-hero) #navbar {
   opacity: 1;
   .nav-item.active .nav-link { color: var(--global-text-color); font-weight: 500; }
 }
-/* While the theme follows the sky, colors change gently. */
+/* When the theme is switched, colors fade together with the sky. */
 html.sky-turning body,
 html.sky-turning body *:not(#navbar):not(canvas) {
-  transition: color 1.8s ease, background-color 1.8s ease, border-color 1.8s ease;
+  transition: color 2s ease, background-color 2s ease, border-color 2s ease !important;
 }
