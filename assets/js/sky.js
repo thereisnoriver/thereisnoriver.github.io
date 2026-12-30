@@ -1,7 +1,7 @@
 // Front page sky: one place, by day (light theme) or by night (dark theme).
 //
-// By day there is only the Sun. By night the stars turn around Polaris, so
-// slowly that a visitor may only notice after a while. Switching the theme
+// By day there is only the Sun. By night the stars turn around Polaris, gently
+// enough to read beside. Switching the theme
 // fades one sky into the other. The horizon and the houses never move, and the
 // horizon divides the page: sky and vision above, everything else below.
 (function () {
@@ -12,7 +12,7 @@
   var bar = document.getElementById("navbar");
   var still = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  var TURN = 30; // minutes for the stars to go around once
+  var TURN = 4; // minutes for the stars to go around once
   var FADE = 2; // seconds to change between day and night
   var HORIZON = 0.1; // height of the ground, as a share of the picture
 
@@ -247,7 +247,7 @@
     var fading = day !== goal;
     if (fading) day = goal ? Math.min(1, day + step / FADE) : Math.max(0, day - step / FADE);
     // Nothing moves by day, and the stars are slow, so few frames are needed.
-    if (fading || (day === 0 && now - drawn > 40)) {
+    if (fading || (day === 0 && now - drawn > 30)) {
       drawn = now;
       draw();
     }
