@@ -1,9 +1,7 @@
-// Front page sky: one place, by day (light theme) or by night (dark theme).
-//
-// By day the sky is clear and still. By night the stars turn around Polaris,
-// gently enough to read beside. Switching the theme fades one sky into the
-// other. The horizon and the houses never move, and the horizon divides the
-// page: sky and vision above, everything else below.
+// Front page sky, for the dark theme: one place at night. The stars turn around
+// Polaris, gently enough to read beside. The light theme is a plain page where
+// only the horizon remains. The horizon never moves, and it divides the page:
+// sky and vision above, everything else below.
 (function () {
   var canvas = document.getElementById("sky");
   if (!canvas || !canvas.getContext) return;
@@ -18,7 +16,8 @@
 
   // Sky colors: top, middle, horizon, houses
   var NIGHT = ["#070b18", "#0d1630", "#1f2f58", "#2b3a68"].map(rgb);
-  var DAY = ["#8dbdec", "#b5d6f4", "#d6e8f8", "#7d9dc2"].map(rgb);
+  // In the light theme the picture is as plain as the page (--global-bg-color).
+  var DAY = ["#eef5fd", "#eef5fd", "#eef5fd", "#a9bfdb"].map(rgb);
   var STARLIGHT = ["190,210,255", "255,255,255", "255,255,255", "255,230,200"];
 
   // Real positions: right ascension (hours), declination (degrees), size.
@@ -160,17 +159,16 @@
     ctx.globalAlpha = 1;
   }
 
-  // Quiets the sky behind the text.
+  // Quiets the stars behind the text.
   function veil(light) {
-    [[[6, 10, 24], 0.55 * (1 - light)], [[232, 242, 253], 0.4 * light]].forEach(function (v) {
-      if (v[1] <= 0) return;
-      var shade = narrow ? ctx.createLinearGradient(0, h * 0.24, 0, h * 0.42) : ctx.createLinearGradient(0, 0, w * 0.78, 0);
-      for (var i = 0; i <= 8; i++) {
-        shade.addColorStop(i / 8, css(v[0], v[1] * (narrow ? ease(0, 1, i / 8) : 1 - ease(0.35, 1, i / 8))));
-      }
-      ctx.fillStyle = shade;
-      ctx.fillRect(0, 0, w, h);
-    });
+    if (light === 1) return;
+    var shade = narrow ? ctx.createLinearGradient(0, h * 0.24, 0, h * 0.42) : ctx.createLinearGradient(0, 0, w * 0.78, 0);
+    for (var i = 0; i <= 8; i++) {
+      var strength = narrow ? ease(0, 1, i / 8) : 1 - ease(0.35, 1, i / 8);
+      shade.addColorStop(i / 8, css([6, 10, 24], 0.55 * (1 - light) * strength));
+    }
+    ctx.fillStyle = shade;
+    ctx.fillRect(0, 0, w, h);
   }
 
   // The horizon: one long, gentle line.
@@ -181,7 +179,9 @@
 
   function land(c, light) {
     HOUSES.forEach(function (b, i) {
+      if (light === 1) return; // the houses belong to the night
       if (narrow && i % 2) return; // fewer houses on a small screen
+      ctx.globalAlpha = 1 - light;
       var x = Math.round(b[0] * w), y = Math.round(horizon(x)) + 3;
       ctx.fillStyle = css(c[3]);
       ctx.fillRect(x - b[1] / 2, y - b[2] - 3, b[1], b[2] + 3);
@@ -190,13 +190,10 @@
       ctx.lineTo(x, y - b[2] - 9);
       ctx.lineTo(x + b[1] / 2 + 2, y - b[2] - 3);
       ctx.fill();
-      if (light < 1) {
-        ctx.globalAlpha = 1 - light;
-        glow(x, y - b[2] / 2 - 2, 13, [[0, "rgba(255,206,120,0.5)"], [1, "rgba(255,206,120,0)"]]);
-        ctx.fillStyle = "#ffdc93";
-        ctx.fillRect(x - 1.5, y - b[2] / 2 - 4, 3, 4);
-        ctx.globalAlpha = 1;
-      }
+      glow(x, y - b[2] / 2 - 2, 13, [[0, "rgba(255,206,120,0.5)"], [1, "rgba(255,206,120,0)"]]);
+      ctx.fillStyle = "#ffdc93";
+      ctx.fillRect(x - 1.5, y - b[2] / 2 - 4, 3, 4);
+      ctx.globalAlpha = 1;
     });
     // The ground is cut out, so the page itself shows through as the land.
     ctx.beginPath();

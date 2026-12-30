@@ -1,6 +1,13 @@
 ---
 layout: default
 ---
+<script>
+  // The front page opens at night unless the visitor has picked the light theme.
+  // Other pages follow the visitor's own setting.
+  try {
+    if (localStorage.getItem("theme") !== "light") document.documentElement.setAttribute("data-theme", "dark");
+  } catch (e) {}
+</script>
 <div class="post home">
   <header class="sky-hero">
     <canvas id="sky" aria-hidden="true"></canvas>
